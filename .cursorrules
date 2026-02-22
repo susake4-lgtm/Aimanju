@@ -1,0 +1,47 @@
+---
+description: "Project-specific coding rules and best practices"
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.py", "**/*.json"]
+---
+
+# Project Coding Standards
+
+## 1. Architecture & Patterns
+
+### Frontend (Vue 3 + Naive UI)
+- **Composition API**: Use `<script setup>` syntax.
+- **UI Framework**: Use Naive UI for standard components.
+- **Infinite Canvas**: Use Vue Flow (`@vue-flow/core`) for storyboard visualization.
+- **State**: Use Pinia for global state; Vue Query for server state.
+
+### Backend (Node.js/TypeScript)
+- **Repository Pattern**: Isolate data access.
+  - `Service` calls `Repository`. `Controller` calls `Service`.
+- **Service Layer**: Pure business logic. No direct DB calls in controllers.
+
+## 2. Coding Style (Critical)
+
+### Immutability
+- **NEVER** mutate objects or arrays.
+- **ALWAYS** create new copies.
+  - `const newItems = [...items, newItem]` (Correct)
+  - `items.push(newItem)` (Wrong)
+
+### File Structure
+- **Small Files**: Keep files under 400 lines.
+- **Feature-based**: Group by feature (`src/features/script/`) not type (`src/components/`).
+
+### Error Handling & Validation
+- **Validation**: Validate all inputs at boundaries (API endpoints, form submissions).
+- **Errors**: Catch errors explicitly; provide user-friendly messages in UI.
+
+## 3. Domain Specific Rules
+
+### Prompt Engineering
+- **Image Prompts**: MUST be **Bilingual (CN/EN)**.
+  - UI displays Chinese; API sends English.
+- **Video Prompts**: MUST be **Chinese Only (CN)**.
+- **Assets**: All assets must be linked to a specific `projectId` and `episodeId`.
+
+### CNB Integration
+- **API Calls**: All calls to CNB must handle timeouts and network failures gracefully.
+- **Async**: Use polling or WebSocket for long-running generation tasks.
